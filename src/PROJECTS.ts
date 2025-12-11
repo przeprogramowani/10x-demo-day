@@ -3,7 +3,7 @@ export const PROJECTS = {
   MIND_REEL: "Mind Reel",
   PING_VIEW: "Ping View",
   SPINELLA: "Spinella",
-  POST_CROSSING: "PostCrossing",
+  POSTCARD_MANAGER: "Postcard Manager",
   CYCLE_GEAR: "Cycle Gear",
   TRAVEL_PLANNER: "Travel Planner",
   HOME_CREW: "Home Crew",

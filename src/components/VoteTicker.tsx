@@ -1,10 +1,11 @@
 import React, {useState, useEffect, useRef} from "react";
 import Papa from "papaparse";
-import {motion, AnimatePresence} from "framer-motion";
-import {Upload, Play, RefreshCw, AlertCircle, Trophy} from "lucide-react";
+import {AnimatePresence} from "framer-motion";
+import {Play, RefreshCw, AlertCircle, Trophy} from "lucide-react";
 import {clsx, type ClassValue} from "clsx";
 import {twMerge} from "tailwind-merge";
 import {PROJECTS} from "../PROJECTS";
+import {ProjectItem, type ProjectScore} from "./ProjectItem";
 
 // Utility for tailwind classes
 function cn(...inputs: ClassValue[]) {
@@ -29,12 +30,6 @@ interface Vote {
   firstPlace: string;
   secondPlace: string;
   thirdPlace: string;
-}
-
-interface ProjectScore {
-  name: string;
-  score: number;
-  rank: number;
 }
 
 const INITIAL_PROJECTS: ProjectScore[] = Object.values(PROJECTS).map(
@@ -265,8 +260,17 @@ export default function VoteTicker() {
                 : "bg-blue-600 text-white hover:bg-blue-500 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
             )}
           >
-            <Play size={24} />
-            POLICZ GŁOSY
+            {processing ? (
+              <>
+                <RefreshCw className='animate-spin' size={24} />
+                {Math.round((currentVoteIndex / votes.length) * 100)}%
+              </>
+            ) : (
+              <>
+                <Play size={24} />
+                POLICZ GŁOSY
+              </>
+            )}
           </button>
 
           <button
@@ -283,70 +287,11 @@ export default function VoteTicker() {
       <div className='space-y-4'>
         <AnimatePresence>
           {projects.map((project) => (
-            <motion.div
+            <ProjectItem
               key={project.name}
-              layout
-              initial={{opacity: 0, y: 20}}
-              animate={{opacity: 1, y: 0}}
-              transition={{type: "spring", stiffness: 300, damping: 30}}
-              className={cn(
-                "relative bg-slate-800 p-4 rounded-lg shadow-sm border border-slate-700 flex items-center gap-4",
-                project.rank <= 3
-                  ? "border-l-4"
-                  : "border-l-4 border-l-transparent",
-                project.rank === 1
-                  ? "border-l-yellow-400 bg-yellow-900/10"
-                  : project.rank === 2
-                  ? "border-l-gray-400"
-                  : project.rank === 3
-                  ? "border-l-amber-600"
-                  : ""
-              )}
-            >
-              <div
-                className={cn(
-                  "w-12 h-12 flex items-center justify-center rounded-full font-bold text-xl",
-                  project.rank === 1
-                    ? "bg-yellow-900/30 text-yellow-400"
-                    : project.rank === 2
-                    ? "bg-slate-700 text-gray-300"
-                    : project.rank === 3
-                    ? "bg-orange-900/30 text-orange-400"
-                    : "bg-slate-900 text-slate-500"
-                )}
-              >
-                {project.rank}
-              </div>
-
-              <div className='flex-1'>
-                <h3 className='font-bold text-lg text-white'>{project.name}</h3>
-                {/* Progress Bar Background */}
-                <div className='h-2 bg-slate-700 rounded-full mt-2 overflow-hidden'>
-                  <motion.div
-                    className='h-full bg-blue-500 rounded-full'
-                    initial={{width: 0}}
-                    animate={{
-                      width: `${
-                        votes.length > 0
-                          ? Math.min(
-                              100,
-                              (project.score / (votes.length * 10)) * 100
-                            )
-                          : 0
-                      }%`,
-                    }}
-                    transition={{type: "spring", bounce: 0}}
-                  />
-                </div>
-              </div>
-
-              <div className='text-right min-w-[80px]'>
-                <div className='text-2xl font-bold text-blue-400'>
-                  <motion.span>{project.score}</motion.span>
-                </div>
-                <div className='text-xs text-gray-500 font-medium'>PKT</div>
-              </div>
-            </motion.div>
+              project={project}
+              totalVotes={votes.length}
+            />
           ))}
         </AnimatePresence>
       </div>
