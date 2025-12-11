@@ -1,43 +1,62 @@
-# Astro Starter Kit: Minimal
+# Interactive Vote Ticker
 
-```sh
-npm create astro@latest -- --template minimal
+An interactive vote counting dashboard built with Astro and React. This application visualizes project rankings in real-time as votes are tallied, featuring a smooth "race" animation using Framer Motion.
+
+## 🚀 Features
+
+- **Real-time Visualization**: Watch rankings change dynamically as votes are processed.
+- **CSV Parsing**: Upload CSV files with vote data using `papaparse`.
+- **Smart Validation**:
+  - Ensures unique respondents (filters duplicates by Respondent ID).
+  - Validates unique ranks per vote (checks for duplicate projects in top 3).
+- **Smooth Animations**: Powered by `framer-motion` for fluid reordering of the leaderboard.
+- **Responsive Design**: Clean, modern UI styled with Tailwind CSS.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Astro](https://astro.build)
+- **UI Library**: [React](https://reactjs.org)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **CSV Parsing**: [PapaParse](https://www.papaparse.com/)
+- **Icons**: [Lucide React](https://lucide.dev)
+
+## 🏃‍♂️ Getting Started
+
+### Prerequisites
+
+- Node.js installed on your machine.
+
+### Installation
+
+1. Clone the repository (if applicable) or navigate to the project directory.
+2. Install dependencies:
+
+```bash
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Running the Development Server
 
-## 🚀 Project Structure
+Start the local development server:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Visit `http://localhost:4321` in your browser to see the app.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 📖 Usage
 
-Any static assets, like images, can be placed in the `public/` directory.
+1. **Prepare your CSV**: The application expects a CSV file with vote data.
+   - Ensure it contains columns for "Respondent ID" and the top 3 project choices.
+   - The application sorts votes by "Submitted at" time if available.
+2. **Upload**: Drag and drop your CSV file onto the upload area or click to select.
+3. **Count Votes**: Click the "POLICZ GŁOSY" button to start the visualization.
+4. **Watch the Race**: Observe the projects climb the leaderboard as points are awarded (+10 for 1st, +5 for 2nd, +2 for 3rd).
 
-## 🧞 Commands
+## 🏗️ Project Structure
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/components/VoteTicker.tsx`: Core component handling CSV parsing, validation, scoring logic, and animations.
+- `src/pages/index.astro`: Main entry point integrating the React component.
+- `src/PROJECTS.ts`: Configuration file defining the participating projects.
