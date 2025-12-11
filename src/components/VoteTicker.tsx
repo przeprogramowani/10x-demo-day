@@ -218,10 +218,10 @@ export default function VoteTicker() {
 
   return (
     <div className='max-w-4xl mx-auto p-6 space-y-8'>
-      <div className='bg-white rounded-xl shadow-lg p-6 space-y-6'>
-        <h2 className='text-2xl font-bold text-gray-800 flex items-center gap-2'>
+      <div className='bg-slate-800 rounded-xl shadow-lg p-6 space-y-6 border border-slate-700'>
+        <h2 className='text-2xl font-bold text-white flex items-center gap-2'>
           <Trophy className='text-yellow-500' />
-          Panel Głosowania
+          10xDevs Demo Day
         </h2>
 
         {/* File Upload */}
@@ -231,18 +231,19 @@ export default function VoteTicker() {
             accept='.csv'
             ref={fileInputRef}
             onChange={handleFileUpload}
-            className='block w-full text-sm text-gray-500
+            className='block w-full text-sm text-gray-400
                     file:mr-4 file:py-2 file:px-4
                     file:rounded-full file:border-0
                     file:text-sm file:font-semibold
-                    file:bg-blue-50 file:text-blue-700
-                    hover:file:bg-blue-100
+                    file:bg-slate-700 file:text-blue-400
+                    hover:file:bg-slate-600
+                    file:transition-colors
                 '
           />
         </div>
 
         {error && (
-          <div className='bg-red-50 text-red-600 p-3 rounded-md flex items-center gap-2 text-sm'>
+          <div className='bg-red-900/20 text-red-400 p-3 rounded-md flex items-center gap-2 text-sm border border-red-900/50'>
             <AlertCircle size={16} />
             {error}
           </div>
@@ -260,8 +261,8 @@ export default function VoteTicker() {
             className={cn(
               "flex-1 py-4 rounded-lg font-bold text-xl flex items-center justify-center gap-2 transition-all",
               processing || currentVoteIndex >= votes.length
-                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : "bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                ? "bg-slate-700 text-slate-500 cursor-not-allowed"
+                : "bg-blue-600 text-white hover:bg-blue-500 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
             )}
           >
             <Play size={24} />
@@ -270,7 +271,7 @@ export default function VoteTicker() {
 
           <button
             onClick={reset}
-            className='px-6 py-4 rounded-lg font-semibold text-gray-600 hover:bg-gray-100 transition-colors border border-gray-200'
+            className='px-6 py-4 rounded-lg font-semibold text-gray-300 hover:bg-slate-700 transition-colors border border-slate-700 hover:border-slate-600'
             title='Zresetuj'
           >
             <RefreshCw size={24} />
@@ -289,14 +290,14 @@ export default function VoteTicker() {
               animate={{opacity: 1, y: 0}}
               transition={{type: "spring", stiffness: 300, damping: 30}}
               className={cn(
-                "relative bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center gap-4",
+                "relative bg-slate-800 p-4 rounded-lg shadow-sm border border-slate-700 flex items-center gap-4",
                 project.rank <= 3
                   ? "border-l-4"
                   : "border-l-4 border-l-transparent",
                 project.rank === 1
-                  ? "border-l-yellow-400 bg-yellow-50/30"
+                  ? "border-l-yellow-400 bg-yellow-900/10"
                   : project.rank === 2
-                  ? "border-l-gray-300"
+                  ? "border-l-gray-400"
                   : project.rank === 3
                   ? "border-l-amber-600"
                   : ""
@@ -306,24 +307,21 @@ export default function VoteTicker() {
                 className={cn(
                   "w-12 h-12 flex items-center justify-center rounded-full font-bold text-xl",
                   project.rank === 1
-                    ? "bg-yellow-100 text-yellow-700"
+                    ? "bg-yellow-900/30 text-yellow-400"
                     : project.rank === 2
-                    ? "bg-gray-100 text-gray-700"
+                    ? "bg-slate-700 text-gray-300"
                     : project.rank === 3
-                    ? "bg-orange-100 text-orange-800"
-                    : "bg-gray-50 text-gray-500"
+                    ? "bg-orange-900/30 text-orange-400"
+                    : "bg-slate-900 text-slate-500"
                 )}
               >
                 {project.rank}
               </div>
 
               <div className='flex-1'>
-                <h3 className='font-bold text-lg text-gray-800'>
-                  {project.name}
-                </h3>
+                <h3 className='font-bold text-lg text-white'>{project.name}</h3>
                 {/* Progress Bar Background */}
-                <div className='h-2 bg-gray-100 rounded-full mt-2 overflow-hidden'>
-                  {/* Calculated max score relative width could go here if we knew max possible */}
+                <div className='h-2 bg-slate-700 rounded-full mt-2 overflow-hidden'>
                   <motion.div
                     className='h-full bg-blue-500 rounded-full'
                     initial={{width: 0}}
@@ -343,10 +341,10 @@ export default function VoteTicker() {
               </div>
 
               <div className='text-right min-w-[80px]'>
-                <div className='text-2xl font-bold text-blue-600'>
+                <div className='text-2xl font-bold text-blue-400'>
                   <motion.span>{project.score}</motion.span>
                 </div>
-                <div className='text-xs text-gray-400 font-medium'>PKT</div>
+                <div className='text-xs text-gray-500 font-medium'>PKT</div>
               </div>
             </motion.div>
           ))}
